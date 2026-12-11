@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-170927-B1AA-RealizingUnimodalCoefficientPermutations",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n\\ge 1$ and let $\\pi$ be a permutation of $[n]=\\{1,\\ldots,n\\}$. For real parameters $r_1,\\ldots,r_n$ write $a_k=[x^k]\\prod_{i=1}^n(1+r_i x)$. Which unimodal permutations $\\pi$ can be realized by nonnegative parameters with $a_{\\pi(1)}\\le\\cdots\\le a_{\\pi(n)}$?\n\nProve that every unimodal permutation has such a realization. Prove also that an arbitrary permutation $\\pi$ admits this weak coefficient ordering with all $r_i>0$ if and only if $\\pi$ is unimodal.",
+          "title": "Ball–Galvin–Hyry–Weingartner’s Question 4.6 on unimodal coefficient permutations",
+          "value": "The question characterizes weak orderings of nonconstant coefficients in products of positive linear factors. It arises from allowing positive edge weights in the study of matching permutations."
+        },
+        "zh": {
+          "statement": "设 $n\\ge 1$，$\\pi$ 是 $[n]=\\{1,\\ldots,n\\}$ 的一个排列。对实参数 $r_1,\\ldots,r_n$，记 $a_k=[x^k]\\prod_{i=1}^n(1+r_i x)$。哪些单峰排列 $\\pi$ 可以由非负参数实现，使 $a_{\\pi(1)}\\le\\cdots\\le a_{\\pi(n)}$？\n\n证明每个单峰排列都可如此实现。再证明，对任意排列 $\\pi$，存在一组全为正的参数 $r_i>0$ 实现上述系数弱排序，当且仅当 $\\pi$ 是单峰排列。",
+          "title": "Ball、Galvin、Hyry 与 Weingartner 关于单峰排列系数实现的第四点六问",
+          "value": "本题刻画正参数线性因子乘积中非常数项系数的弱排序，源于对匹配排列引入正边权的研究。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Taylor Ball",
+          "David Galvin",
+          "Catherine Hyry",
+          "Kyle Weingartner"
+        ],
+        "locator": "Section Four, Question Four dot Six, on page seventeen of the second author manuscript. Equation One on page two specifies the weak ordering and Equation Four on page four defines unimodality.",
+        "path": "README.md",
+        "prior_credit": "Taylor Ball, David Galvin, Catherine Hyry, and Kyle Weingartner posed the question. The TrureTuring contributors proved the positive-parameter equivalence. The problem dossier credits ChatGPT Pro with assisting in the derivation of the realization construction.",
+        "revision": "2fd05ba2667c5ba50cd3556c229816c421996e96",
+        "sha256": "2d997a64ca646d50638c74a1c29443ad1f973f44d6b8e3e022396c0a8d9fcddd"
+      },
+      "state": "preparing",
+      "target_digest": "39cc1c8148515d49e5c544b2c875e8b1118fd1ddb68317d4442412e8b2dab408"
+    }
+  }
 }
