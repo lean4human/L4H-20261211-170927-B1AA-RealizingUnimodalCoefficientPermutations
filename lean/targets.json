@@ -24,6 +24,30 @@
           "value": "本题刻画正参数线性因子乘积中非常数项系数的弱排序，源于对匹配排列引入正边权的研究。"
         }
       },
+      "review": {
+        "boundary_cases": "Length one makes both side comparisons and the coefficient chain automatic. A terminal value at an endpoint makes the relevant side empty. Weak comparisons allow ties. Zero parameters can reduce degree in the first conjunct, and the second uses full degree.",
+        "correspondence": {
+          "conclusion": "Every unimodal permutation in the source question is realizable. Among arbitrary permutations at each positive length, precisely the unimodal ones admit a weak sorting by a full-degree product.",
+          "correspondence": "Successor length and a unit shift of indices identify the finite Lean type with the set used in the paper. Monotonicity of the selected polynomial coefficients is equivalent to the finite weak chain in Equation One.",
+          "definitions": "Equation One sorts positive-degree coefficient indices weakly. Equation Four makes the inverse positions strictly increase toward the terminal value and strictly decrease away from it on the other side.",
+          "hypotheses": "Each positive length and each permutation are quantified. The first implication assumes unimodality and permits nonnegative parameters. The equivalence uses strictly positive parameters, which is the full-degree case of the nonnegative parameter family.",
+          "reviewer": "site-review-WIbREku2bLAPHpDNe0E91TbFI2hudTA2oYCD38f4Nqw",
+          "scope": "The first conjunct gives the complete answer within the source candidate class. The second conjunct records the exact characterization in the full-degree setting motivated by the matching-polynomial discussion on page thirteen.",
+          "source_statement": "On page seventeen of the second author manuscript, Question Four dot Six asks which unimodal permutations can be obtained from products of linear factors with real nonnegative parameters, using the weak ordering of Equation One."
+        },
+        "dependencies": "Source correspondence uses Question Four dot Six and Equations One and Four. The finite product and coefficient are standard Mathlib operations, and the frozen target imports Mathlib.",
+        "domains": "All positive integer lengths, permutations of the corresponding finite index set, and finite families of real parameters are covered. The product is a polynomial over the reals.",
+        "evidence": {
+          "audit_sha256": "8d3824631df3438789cfc0be2594c1d92b4b689e98e2449f146fb5c808b166c8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e796b3063ac361658690cc580e94b40e3607674b6fc18e0654858a5a62e3b863"
+        },
+        "nonvacuity": "The source class contains unimodal permutations for every positive length. Zero parameters make the first weak ordering automatic when all are zero. The positive-parameter equivalence supplies the full-degree classification and requires a genuine realization for each unimodal permutation.",
+        "preparer": "site-publication-2fd05ba2667c5ba50cd3556c229816c421996e96",
+        "reviewer": "site-review-WIbREku2bLAPHpDNe0E91TbFI2hudTA2oYCD38f4Nqw",
+        "source_sha256": "2d997a64ca646d50638c74a1c29443ad1f973f44d6b8e3e022396c0a8d9fcddd",
+        "target_digest": "39cc1c8148515d49e5c544b2c875e8b1118fd1ddb68317d4442412e8b2dab408"
+      },
       "source": {
         "authors": [
           "Taylor Ball",
@@ -37,7 +61,7 @@
         "revision": "2fd05ba2667c5ba50cd3556c229816c421996e96",
         "sha256": "2d997a64ca646d50638c74a1c29443ad1f973f44d6b8e3e022396c0a8d9fcddd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "39cc1c8148515d49e5c544b2c875e8b1118fd1ddb68317d4442412e8b2dab408"
     }
   }

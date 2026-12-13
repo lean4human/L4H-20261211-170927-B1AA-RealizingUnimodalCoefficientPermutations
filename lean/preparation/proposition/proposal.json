@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 1$ and let $\\pi$ be a permutation of $[n]=\\{1,\\ldots,n\\}$.",
+      "id": "positive-length-and-permutations",
+      "lean_fragment": "  ∀ (n : ℕ) (π : Equiv.Perm (Fin (n + 1))),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For real parameters $r_1,\\ldots,r_n$ write $a_k=[x^k]\\prod_{i=1}^n(1+r_i x)$. Which unimodal permutations $\\pi$ can be realized by nonnegative parameters with $a_{\\pi(1)}\\le\\cdots\\le a_{\\pi(n)}$?",
+      "id": "coefficient-product-and-weak-order",
+      "lean_fragment": "def ballGalvinHyryWeingartnerWeaklySortsCoefficients {n : ℕ} (π : Equiv.Perm (Fin (n + 1)))\n    (r : Fin (n + 1) → ℝ) : Prop :=\n  Monotone (fun t : Fin (n + 1) =>\n    (Finset.univ.prod (fun i : Fin (n + 1) =>\n      1 + Polynomial.C (r i) * Polynomial.X)).coeff ((π t : ℕ) + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $p=\\pi(n)$. As in Equation (4), $\\pi$ is unimodal when $\\pi^{-1}(i)<\\pi^{-1}(j)$ for every $1\\le i<j\\le p$ and $\\pi^{-1}(i)>\\pi^{-1}(j)$ for every $p\\le i<j\\le n$.",
+      "id": "inverse-position-unimodality",
+      "lean_fragment": "def ballGalvinHyryWeingartnerIsUnimodal {n : ℕ} (π : Equiv.Perm (Fin (n + 1))) : Prop :=\n  (∀ i j : Fin (n + 1), i < j → j ≤ π (Fin.last n) → π.symm i < π.symm j) ∧\n    (∀ i j : Fin (n + 1), π (Fin.last n) ≤ i → i < j → π.symm j < π.symm i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that every unimodal permutation has such a realization.",
+      "id": "nonnegative-realization",
+      "lean_fragment": "(ballGalvinHyryWeingartnerIsUnimodal π →\n      ∃ r : Fin (n + 1) → ℝ, (∀ i, 0 ≤ r i) ∧ ballGalvinHyryWeingartnerWeaklySortsCoefficients π r) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove also that an arbitrary permutation $\\pi$ admits this weak coefficient ordering with all $r_i>0$ if and only if $\\pi$ is unimodal.",
+      "id": "positive-parameter-equivalence",
+      "lean_fragment": "((∃ r : Fin (n + 1) → ℝ,\n      (∀ i, 0 < r i) ∧ ballGalvinHyryWeingartnerWeaklySortsCoefficients π r) ↔\n      ballGalvinHyryWeingartnerIsUnimodal π)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2fd05ba2667c5ba50cd3556c229816c421996e96",
+  "reading": {
+    "en": {
+      "contribution": "Every unimodal permutation admits the requested weak ordering. In the full-degree case, a permutation can be realized if and only if it is unimodal. The construction in the cited formal solution realizes unimodal orders with strictly positive parameters and strict comparisons.",
+      "credit": "Taylor Ball, David Galvin, Catherine Hyry, and Kyle Weingartner posed the question. TrureTuring contributors formalized the full-degree characterization. The problem dossier credits ChatGPT Pro with assistance in deriving the realization construction.",
+      "motivation": "The authors ask which matching-style coefficient orders remain possible when graph matching counts are replaced by coefficients of products with nonnegative real parameters. Their discussion after Lemma Three dot One gives the polynomial setting and a decreasing example.",
+      "statement": "Let $n\\ge 1$ and let $\\pi$ be a permutation of $[n]=\\{1,\\ldots,n\\}$. For real parameters $r_1,\\ldots,r_n$ write $a_k=[x^k]\\prod_{i=1}^n(1+r_i x)$. Which unimodal permutations $\\pi$ can be realized by nonnegative parameters with $a_{\\pi(1)}\\le\\cdots\\le a_{\\pi(n)}$?\n\nProve that every unimodal permutation has such a realization. Prove also that an arbitrary permutation $\\pi$ admits this weak coefficient ordering with all $r_i>0$ if and only if $\\pi$ is unimodal.",
+      "title": "Ball–Galvin–Hyry–Weingartner’s Question 4.6 on unimodal coefficient permutations"
+    },
+    "zh": {
+      "contribution": "每个单峰排列都能按原问的方式弱排序这些系数。对于满次数乘积，可实现的排列恰是单峰排列。所引形式化解答的构造可取全正参数，并使各项比较严格。",
+      "credit": "原问题由泰勒·鲍尔、戴维·加尔文、凯瑟琳·海里和凯尔·温加特纳提出。满次数刻画由 TrureTuring 贡献者形式化。题目档案注明 ChatGPT Pro 协助推导实现构造。",
+      "motivation": "作者从无权图的匹配排列出发，将匹配数替换为非负实参数线性因子乘积的系数，研究可以得到哪些系数顺序。论文在第三节的首个引理之后给出了乘积语境与递减排列的例子。",
+      "statement": "设 $n\\ge 1$，$\\pi$ 是 $[n]=\\{1,\\ldots,n\\}$ 的一个排列。对实参数 $r_1,\\ldots,r_n$，记 $a_k=[x^k]\\prod_{i=1}^n(1+r_i x)$。哪些单峰排列 $\\pi$ 可以由非负参数实现，使 $a_{\\pi(1)}\\le\\cdots\\le a_{\\pi(n)}$？\n\n证明每个单峰排列都可如此实现。再证明，对任意排列 $\\pi$，存在一组全为正的参数 $r_i>0$ 实现上述系数弱排序，当且仅当 $\\pi$ 是单峰排列。",
+      "title": "Ball、Galvin、Hyry 与 Weingartner 关于单峰排列系数实现的第四点六问"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-170927-B1AA-RealizingUnimodalCoefficientPermutations",
+  "review_scope": {
+    "boundary_cases": "Length one makes both side comparisons and the coefficient chain automatic. A terminal value at an endpoint makes the relevant side empty. Weak comparisons allow ties. Zero parameters can reduce degree in the first conjunct, and the second uses full degree.",
+    "correspondence": {
+      "conclusion": "Every unimodal permutation in the source question is realizable. Among arbitrary permutations at each positive length, precisely the unimodal ones admit a weak sorting by a full-degree product.",
+      "correspondence": "Successor length and a unit shift of indices identify the finite Lean type with the set used in the paper. Monotonicity of the selected polynomial coefficients is equivalent to the finite weak chain in Equation One.",
+      "definitions": "Equation One sorts positive-degree coefficient indices weakly. Equation Four makes the inverse positions strictly increase toward the terminal value and strictly decrease away from it on the other side.",
+      "hypotheses": "Each positive length and each permutation are quantified. The first implication assumes unimodality and permits nonnegative parameters. The equivalence uses strictly positive parameters, which is the full-degree case of the nonnegative parameter family.",
+      "reviewer": "site-review-WIbREku2bLAPHpDNe0E91TbFI2hudTA2oYCD38f4Nqw",
+      "scope": "The first conjunct gives the complete answer within the source candidate class. The second conjunct records the exact characterization in the full-degree setting motivated by the matching-polynomial discussion on page thirteen.",
+      "source_statement": "On page seventeen of the second author manuscript, Question Four dot Six asks which unimodal permutations can be obtained from products of linear factors with real nonnegative parameters, using the weak ordering of Equation One."
+    },
+    "dependencies": "Source correspondence uses Question Four dot Six and Equations One and Four. The finite product and coefficient are standard Mathlib operations, and the frozen target imports Mathlib.",
+    "domains": "All positive integer lengths, permutations of the corresponding finite index set, and finite families of real parameters are covered. The product is a polynomial over the reals.",
+    "nonvacuity": "The source class contains unimodal permutations for every positive length. Zero parameters make the first weak ordering automatic when all are zero. The positive-parameter equivalence supplies the full-degree classification and requires a genuine realization for each unimodal permutation.",
+    "preparer": "site-publication-2fd05ba2667c5ba50cd3556c229816c421996e96",
+    "reviewer": "site-review-WIbREku2bLAPHpDNe0E91TbFI2hudTA2oYCD38f4Nqw",
+    "source_sha256": "2d997a64ca646d50638c74a1c29443ad1f973f44d6b8e3e022396c0a8d9fcddd",
+    "target_digest": "39cc1c8148515d49e5c544b2c875e8b1118fd1ddb68317d4442412e8b2dab408"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Taylor Ball",
+      "David Galvin",
+      "Catherine Hyry",
+      "Kyle Weingartner"
+    ],
+    "locator": "Section Four, Question Four dot Six, on page seventeen of the second author manuscript. Equation One on page two specifies the weak ordering and Equation Four on page four defines unimodality.",
+    "path": "README.md",
+    "prior_credit": "Taylor Ball, David Galvin, Catherine Hyry, and Kyle Weingartner posed the question. The TrureTuring contributors proved the positive-parameter equivalence. The problem dossier credits ChatGPT Pro with assisting in the derivation of the realization construction.",
+    "revision": "2fd05ba2667c5ba50cd3556c229816c421996e96",
+    "sha256": "2d997a64ca646d50638c74a1c29443ad1f973f44d6b8e3e022396c0a8d9fcddd"
+  },
+  "source_digest": "2d997a64ca646d50638c74a1c29443ad1f973f44d6b8e3e022396c0a8d9fcddd",
+  "sources": {
+    "README.md": {
+      "sha256": "2d997a64ca646d50638c74a1c29443ad1f973f44d6b8e3e022396c0a8d9fcddd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef ballGalvinHyryWeingartnerIsUnimodal {n : ℕ} (π : Equiv.Perm (Fin (n + 1))) : Prop :=\n  (∀ i j : Fin (n + 1), i < j → j ≤ π (Fin.last n) → π.symm i < π.symm j) ∧\n    (∀ i j : Fin (n + 1), π (Fin.last n) ≤ i → i < j → π.symm j < π.symm i)\n\ndef ballGalvinHyryWeingartnerWeaklySortsCoefficients {n : ℕ} (π : Equiv.Perm (Fin (n + 1)))\n    (r : Fin (n + 1) → ℝ) : Prop :=\n  Monotone (fun t : Fin (n + 1) =>\n    (Finset.univ.prod (fun i : Fin (n + 1) =>\n      1 + Polynomial.C (r i) * Polynomial.X)).coeff ((π t : ℕ) + 1))\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (π : Equiv.Perm (Fin (n + 1))),\n    (ballGalvinHyryWeingartnerIsUnimodal π →\n      ∃ r : Fin (n + 1) → ℝ, (∀ i, 0 ≤ r i) ∧ ballGalvinHyryWeingartnerWeaklySortsCoefficients π r) ∧\n    ((∃ r : Fin (n + 1) → ℝ,\n      (∀ i, 0 < r i) ∧ ballGalvinHyryWeingartnerWeaklySortsCoefficients π r) ↔\n      ballGalvinHyryWeingartnerIsUnimodal π)\n",
+    "state": "preparing",
+    "target_digest": "39cc1c8148515d49e5c544b2c875e8b1118fd1ddb68317d4442412e8b2dab408"
+  },
+  "target_id": "proposition"
+}
