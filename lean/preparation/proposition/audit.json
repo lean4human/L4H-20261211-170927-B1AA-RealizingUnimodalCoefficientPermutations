@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Natural predecessor zero is the singleton case. The empty index set is outside the stated range.",
+      "clause": "positive-length-and-permutations",
+      "conclusion": "Both conjuncts apply to every positive size and every permutation at that size, with the same parameter and coefficient domains.",
+      "definitions": "Adding one to each finite value and position identifies the zero-based permutation with its one-based counterpart in the manuscript.",
+      "dependencies": "The range uses the ordinary natural numbers, finite types and equivalences provided through Mathlib.",
+      "hypotheses": "The source size is at least one. Encoding it as a successor supplies this hypothesis throughout both obligations.",
+      "nonvacuity": "Each positive length corresponds to one predecessor, and each finite type admits at least the identity permutation.",
+      "quantifiers": "The outer universal quantifiers range over each natural predecessor and every permutation of its successor-length finite type.",
+      "scope_and_credit": "The positive-size convention is the one used for the permutation problem in Ball, Galvin, Hyry and Weingartner.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The shift discards the constant coefficient. A coefficient above the actual degree is zero, and equal coefficients may occupy either order.",
+      "clause": "coefficient-product-and-weak-order",
+      "conclusion": "The coefficient of each positive degree through the index length is compared in permuted order using the weak inequality.",
+      "definitions": "The finite product constructs the stated linear factors. Evaluating its polynomial coefficient at the permuted index plus one implements the coefficient extraction.",
+      "dependencies": "Mathlib supplies finite products, real polynomials, coefficient extraction and the monotonicity predicate.",
+      "hypotheses": "Consecutive comparisons in a finite weak chain imply all ordered-pair comparisons by transitivity, and an ordered-pair condition includes every consecutive pair.",
+      "nonvacuity": "The product uses a common parameter family for every coefficient. The comparison therefore expresses realizability by one polynomial.",
+      "quantifiers": "A family assigns a real number to every factor index. The ordering ranges over all pairs of positions in the permutation.",
+      "scope_and_credit": "The product is from Question Four dot Six. The chain and treatment of repeated coefficients are from Equation One on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The peak has the greatest inverse position by its definition, so including it in the endpoint comparisons imposes precisely the order in Equation Four.",
+      "clause": "inverse-position-unimodality",
+      "conclusion": "On the lower side the inverse position increases strictly with the index. On the upper side it decreases strictly with the index.",
+      "definitions": "The permutation evaluated at the last position picks the peak index. Its inverse gives the position of any given coefficient index.",
+      "dependencies": "Equation Four and its explanation on page four determine the direction of the inverse-position comparisons.",
+      "hypotheses": "On the lower side, the larger index is at most the peak. On the upper side, the smaller index is at least the peak.",
+      "nonvacuity": "Peak positions at either endpoint are allowed. For example the increasing permutation satisfies the pairwise conditions at every size.",
+      "quantifiers": "Each conjunct ranges over all ordered pairs of distinct coefficient indices on the indicated side of the terminal value.",
+      "scope_and_credit": "This is the definition of unimodal permutation used by the four source authors and applies throughout their coefficient question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If all parameters are zero, every nonconstant coefficient is zero. This degenerate witness represents the literal weak ordering in the original question.",
+      "clause": "nonnegative-realization",
+      "conclusion": "The implication establishes that the answer to the source question, within its class of unimodal permutations, is the entire class.",
+      "definitions": "One existential family supplies the linear factors, and the coefficient monotonicity predicate applies to that same product.",
+      "dependencies": "This clause uses the preceding definitions of unimodality and weak sorting of the one polynomial product.",
+      "hypotheses": "The assumption is that the input permutation is unimodal. A zero factor parameter is allowed by the original question.",
+      "nonvacuity": "The class of permutations is inhabited at each length. Strictly positive realizations are established by the separate equivalence obligation.",
+      "quantifiers": "For every size and permutation, unimodality implies the existence of a family whose every real parameter is nonnegative.",
+      "scope_and_credit": "This clause answers Question Four dot Six of Ball, Galvin, Hyry and Weingartner in the nonnegative parameter range printed on page seventeen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length one is covered, zero parameters are excluded by positivity, and the weak coefficient chain itself still permits ties.",
+      "clause": "positive-parameter-equivalence",
+      "conclusion": "The forward direction forces unimodality from any positive witness. The reverse direction guarantees a positive witness for every unimodal permutation.",
+      "definitions": "The highest indexed coefficient is the product of the parameters. In the nonnegative family a nonzero highest coefficient is equivalent to positivity of each parameter.",
+      "dependencies": "The clause uses the frozen finite-product and inverse-position definitions. Page thirteen supplies the motivating full-degree setting.",
+      "hypotheses": "The existential side requires all parameters to be strictly positive and uses the same weak ordering as the first clause.",
+      "nonvacuity": "A proposed positive factor family simultaneously determines all coefficients. The equivalence requires realizing all unimodal orders in this full-degree family.",
+      "quantifiers": "The equivalence applies at every positive length to any permutation, with an existential real family on the realizability side.",
+      "scope_and_credit": "The equivalence is the frozen full-degree characterization accompanying the original question. The saved prior-solution reference credits the TrureTuring formal proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e796b3063ac361658690cc580e94b40e3607674b6fc18e0654858a5a62e3b863",
+  "repository": "lean4human/L4H-20261211-170927-B1AA-RealizingUnimodalCoefficientPermutations",
+  "reviewer_operation": "site-review-WIbREku2bLAPHpDNe0E91TbFI2hudTA2oYCD38f4Nqw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paper gives the weak order in Equation One, defines unimodality in Equation Four, and asks Question Four dot Six within the class of unimodal permutations and with nonnegative real parameters. The source asks which members of that class occur, and the first frozen implication explicitly gives the complete answer of all members. Page thirteen motivates the additional full-degree characterization. The second frozen conjunct gives both directions for that case. The finite indices, coefficients, scope of the zero-parameter boundary, and both directions are checked against the corresponding exact passages of the frozen manuscript.",
+  "source_digest": "2d997a64ca646d50638c74a1c29443ad1f973f44d6b8e3e022396c0a8d9fcddd",
+  "target_id": "proposition"
+}
